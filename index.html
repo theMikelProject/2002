@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawSpot - Interactive Prototype</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e67e50;
+            --accent-red: #c75450;
+            --accent-blue: #5b8fc7;
+            --accent-green: #8fbc8f;
+            --text-dark: #2c2c2c;
+            --text-light: #666;
+            --bg-light: #f8f8f8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--primary);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: opacity 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--accent-red);
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            margin-top: 1rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .dropdown:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.2rem;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(0,0,0,0.1);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-item {
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-item.products {
+            background: var(--accent-red);
+        }
+
+        .sidebar-item.adverts {
+            background: var(--accent-blue);
+        }
+
+        .sidebar-item.games {
+            background: var(--primary);
+        }
+
+        .sidebar-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .sidebar-item.active {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            min-height: 600px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .feature-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--accent-blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cta-button:hover {
+            background: #4a7db3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--accent-green);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        /* Product Cards */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        .product-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-card-content {
+            padding: 1.5rem;
+        }
+
+        .product-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: var(--accent-red);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">PawSpot</a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="showPage('about'); return false;">About ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="showPage('company'); return false;">Our company</a>
+                        <a href="#" onclick="showPage('staff'); return false;">Staff</a>
+                        <a href="#" onclick="showPage('mission'); return false;">Mission statement</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <a href="#" class="sidebar-item products active" onclick="showSidebar('products', this); return false;">Products</a>
+            <a href="#" class="sidebar-item adverts" onclick="showSidebar('adverts', this); return false;">Adverts</a>
+            <a href="#" class="sidebar-item games" onclick="showSidebar('games', this); return false;">Games</a>
+        </aside>
+
+        <main class="main-content">
+            <!-- Home Page -->
+            <div id="home" class="content-section active">
+                <h1>Welcome to PawSpot</h1>
+                <p>Your trusted companion for all things dog related. We bring together quality products, valuable information, and a community of dog lovers.</p>
+                
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 400'%3E%3Crect fill='%23f0f0f0' width='500' height='400'/%3E%3Cpath d='M250 50 C200 50 150 100 150 150 C150 200 200 250 250 350 C300 250 350 200 350 150 C350 100 300 50 250 50 Z' fill='%23e67e50'/%3E%3Ccircle cx='230' cy='130' r='8' fill='white'/%3E%3Ccircle cx='270' cy='130' r='8' fill='white'/%3E%3Cpath d='M230 160 Q250 180 270 160' stroke='white' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="PawSpot Hero" class="hero-image">
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Premium Products</h3>
+                        <p>Carefully curated selection of dog supplies, toys, and accessories.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Expert Advice</h3>
+                        <p>Professional tips and guidance for dog care and training.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Community</h3>
+                        <p>Connect with fellow dog enthusiasts and share experiences.</p>
+                    </div>
+                </div>
+
+                <a href="#" class="cta-button" onclick="showSidebar('products', this); return false;">Explore Products</a>
+            </div>
+
+            <!-- Products Page -->
+            <div id="products" class="content-section">
+                <h1>Our Products</h1>
+                <p>High quality products for your furry friends. All items are carefully tested and selected.</p>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-card-image">🦴</div>
+                        <div class="product-card-content">
+                            <h3>Premium Dog Toys</h3>
+                            <p>Durable and safe toys for hours of fun.</p>
+                            <div class="price">$19.99</div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-card-image">🍖</div>
+                        <div class="product-card-content">
+                            <h3>Organic Treats</h3>
+                            <p>Healthy, natural treats your dog will love.</p>
+                            <div class="price">$14.99</div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-card-image">🎾</div>
+                        <div class="product-card-content">
+                            <h3>Training Equipment</h3>
+                            <p>Professional grade training tools and accessories.</p>
+                            <div class="price">$29.99</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Adverts Page -->
+            <div id="adverts" class="content-section">
+                <h1>Featured Opportunities</h1>
+                <p>Discover dogs looking for homes and special events in your area.</p>
+
+                <h2>Available for Adoption</h2>
+                <p>Check out our featured dogs waiting for their forever homes. Each dog has been health checked and temperament tested.</p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Bella - Golden Retriever</h3>
+                        <p>Friendly 3 year old female. Great with kids and other pets.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Max - Border Collie</h3>
+                        <p>Energetic 2 year old male. Needs active family.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Luna - Beagle Mix</h3>
+                        <p>Sweet 5 year old female. Perfect companion dog.</p>
+                    </div>
+                </div>
+
+                <a href="#" class="cta-button">View All Listings</a>
+            </div>
+
+            <!-- Games Page -->
+            <div id="games" class="content-section">
+                <h1>Interactive Games</h1>
+                <p>Fun games and activities for you and your dog. Test your knowledge and earn rewards.</p>
+
+                <h2>Dog Breed Quiz</h2>
+                <p>Think you know your breeds? Take our interactive quiz and challenge yourself.</p>
+
+                <h2>Training Simulator</h2>
+                <p>Practice training commands and techniques in our virtual environment before trying them with your dog.</p>
+
+                <h2>Memory Match</h2>
+                <p>Match pairs of dog related items to improve your memory while learning about dog care.</p>
+
+                <a href="#" class="cta-button">Play Now</a>
+            </div>
+
+            <!-- About Pages -->
+            <div id="about" class="content-section">
+                <h1>About PawSpot</h1>
+                <p>We're passionate about creating a better world for dogs and their humans.</p>
+                
+                <h2>Our Story</h2>
+                <p>Founded in 2020, PawSpot started with a simple mission: make quality dog care accessible to everyone. What began as a small local store has grown into a thriving community of dog lovers.</p>
+
+                <h2>What We Do</h2>
+                <p>We provide premium products, expert advice, and connect people with dogs in need of homes. Our team works with local shelters and veterinarians to ensure every dog gets the care they deserve.</p>
+            </div>
+
+            <div id="company" class="content-section">
+                <h1>Our Company</h1>
+                <p>PawSpot is a family owned business dedicated to improving the lives of dogs everywhere.</p>
+                
+                <h2>Values</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Quality First</h3>
+                        <p>We test every product ourselves before offering it to customers.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Community Focus</h3>
+                        <p>Supporting local shelters and rescue organizations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Expert Guidance</h3>
+                        <p>All advice comes from certified trainers and veterinarians.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="staff" class="content-section">
+                <h1>Meet Our Team</h1>
+                <p>A dedicated group of dog lovers and professionals working to make a difference.</p>
+
+                <h2>Leadership</h2>
+                <p><strong>Sarah Johnson</strong> - Founder & CEO<br>Former veterinary technician with 15 years experience.</p>
+                
+                <p><strong>Mike Chen</strong> - Head of Operations<br>Certified dog trainer and behavior specialist.</p>
+
+                <p><strong>Emma Williams</strong> - Community Manager<br>Rescue coordinator with passion for animal welfare.</p>
+
+                <h2>Join Our Team</h2>
+                <p>We're always looking for talented people who share our passion. Check our careers page for current openings.</p>
+            </div>
+
+            <div id="mission" class="content-section">
+                <h1>Mission Statement</h1>
+                <p>At PawSpot, we believe every dog deserves a loving home and the best possible care.</p>
+
+                <h2>Our Commitment</h2>
+                <p>We commit to providing high quality products, reliable information, and support for both dogs and their owners. Through partnerships with shelters and rescue organizations, we work to reduce the number of homeless dogs while educating the community about responsible pet ownership.</p>
+
+                <h2>Goals</h2>
+                <ul style="list-style-position: inside; color: var(--text-light); margin: 1rem 0;">
+                    <li>Help 1000+ dogs find homes each year</li>
+                    <li>Provide free training resources to underserved communities</li>
+                    <li>Partner with 50+ local shelters and rescues</li>
+                    <li>Maintain 100% customer satisfaction</li>
+                </ul>
+            </div>
+
+            <!-- Contact Page -->
+            <div id="contact" class="content-section">
+                <h1>Get In Touch</h1>
+                <p>Have questions? Want to get involved? We'd love to hear from you.</p>
+
+                <h2>Contact Information</h2>
+                <p><strong>Email:</strong> hello@pawspot.com<br>
+                <strong>Phone:</strong> (555) 123-4567<br>
+                <strong>Address:</strong> 123 Dog Street, Pet City, PC 12345</p>
+
+                <h2>Hours</h2>
+                <p>Monday - Friday: 9am - 6pm<br>
+                Saturday: 10am - 4pm<br>
+                Sunday: Closed</p>
+
+                <h2>Follow Us</h2>
+                <p>Stay connected on social media for daily tips, cute photos, and updates.</p>
+
+                <a href="#" class="cta-button">Send Message</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About PawSpot</h3>
+                <p>Your trusted partner in dog care since 2020. Quality products, expert advice, and a community that cares.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" onclick="showSidebar('products', this); return false;">Products</a>
+                <a href="#" onclick="showPage('about'); return false;">About</a>
+                <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <a href="#">Training Guides</a>
+                <a href="#">Health Tips</a>
+                <a href="#">Adoption Process</a>
+                <a href="#">FAQs</a>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showSidebar(itemId, element) {
+            // Update sidebar active state
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            const selectedItem = element || document.querySelector(`.sidebar-item.${itemId}`);
+            if (selectedItem) selectedItem.classList.add('active');
+
+            // Show corresponding content
+            showPage(itemId);
+        }
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
