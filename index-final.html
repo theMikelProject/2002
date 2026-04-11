@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PawSpot is a dog-focused web project featuring products, adoption adverts, helpful information, and interactive games.">
+    <title>PawSpot - Final Web Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e67e50;
+            --primary-dark: #cf6b40;
+            --accent-red: #c75450;
+            --accent-blue: #5b8fc7;
+            --accent-green: #8fbc8f;
+            --text-dark: #2c2c2c;
+            --text-light: #666666;
+            --bg-light: #f8f8f8;
+            --bg-soft: #f3efe9;
+            --white: #ffffff;
+            --border: #e7e1db;
+            --shadow: 0 14px 38px rgba(35, 28, 24, 0.08);
+            --radius: 18px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(180deg, #fbfaf8 0%, #f6f3ef 100%);
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 0;
+            z-index: 300;
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 0.9rem 1.1rem;
+            border-radius: 10px;
+        }
+
+        .skip-link:focus {
+            left: 1rem;
+            top: 1rem;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(91, 143, 199, 0.45);
+            outline-offset: 3px;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(230, 126, 80, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-content {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-mark {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 12px;
+            padding: 0.7rem 0.85rem;
+            background: rgba(255,255,255,0.08);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            list-style: none;
+        }
+
+        .nav-link,
+        .dropdown-trigger {
+            color: var(--white);
+            padding: 0.7rem 0.95rem;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active,
+        .dropdown-trigger:hover,
+        .dropdown.open .dropdown-trigger {
+            background: rgba(255,255,255,0.14);
+            transform: translateY(-1px);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-panel {
+            position: absolute;
+            top: calc(100% + 0.65rem);
+            left: 0;
+            min-width: 230px;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 0.5rem;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 18px 38px rgba(0,0,0,0.12);
+            display: none;
+        }
+
+        .dropdown.open .dropdown-panel {
+            display: block;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 0.95rem;
+            border-radius: 12px;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background: #f6eee9;
+            color: var(--primary-dark);
+        }
+
+        .page-shell {
+            max-width: 1380px;
+            margin: 2rem auto 0;
+            padding: 0 2rem 3rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-self: start;
+            position: sticky;
+            top: 6.4rem;
+        }
+
+        .sidebar-item {
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            color: var(--white);
+            text-align: left;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .sidebar-item small {
+            display: block;
+            opacity: 0.88;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .sidebar-item strong {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .sidebar-item.products { background: linear-gradient(135deg, #c75450, #d56e68); }
+        .sidebar-item.adverts { background: linear-gradient(135deg, #5b8fc7, #73a8de); }
+        .sidebar-item.games { background: linear-gradient(135deg, #e67e50, #ee9d72); }
+
+        .sidebar-item:hover,
+        .sidebar-item.active {
+            transform: translateX(5px);
+            box-shadow: 0 14px 28px rgba(0,0,0,0.16);
+        }
+
+        .main-content {
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: var(--shadow);
+            border-radius: 30px;
+            padding: 2.4rem;
+            min-height: 760px;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-soft);
+            color: var(--primary-dark);
+            border: 1px solid #efdfd5;
+            border-radius: 999px;
+            padding: 0.45rem 0.8rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 4vw, 3.4rem);
+            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+        }
+
+        h2 {
+            font-size: clamp(1.55rem, 2.4vw, 2rem);
+            margin-bottom: 0.85rem;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            margin-bottom: 0.55rem;
+        }
+
+        p,
+        li,
+        label,
+        legend {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .lead {
+            max-width: 65ch;
+            font-size: 1.08rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 1.8rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-copy {
+            padding-right: 0.4rem;
+        }
+
+        .hero-card {
+            background: linear-gradient(155deg, #fff8f4, #f7efe8);
+            border: 1px solid #f0ded2;
+            border-radius: 28px;
+            padding: 1.6rem;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+        }
+
+        .hero-graphic {
+            min-height: 320px;
+            border-radius: 28px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(230,126,80,0.18), transparent 30%),
+                radial-gradient(circle at 80% 15%, rgba(91,143,199,0.18), transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(143,188,143,0.2), transparent 25%),
+                linear-gradient(160deg, #fffaf7, #f4ede8);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid #f0ded2;
+        }
+
+        .hero-graphic svg {
+            width: min(100%, 430px);
+            height: auto;
+        }
+
+        .cta-row,
+        .inline-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-top: 1.2rem;
+        }
+
+        .button,
+        .button-secondary,
+        .button-ghost,
+        .tag-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.9rem 1.15rem;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .button {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 10px 24px rgba(230,126,80,0.24);
+        }
+
+        .button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .button-secondary {
+            background: var(--accent-blue);
+            color: var(--white);
+            box-shadow: 0 10px 24px rgba(91,143,199,0.24);
+        }
+
+        .button-secondary:hover {
+            background: #4c7eb4;
+            transform: translateY(-1px);
+        }
+
+        .button-ghost,
+        .tag-button {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+        }
+
+        .button-ghost:hover,
+        .tag-button:hover,
+        .tag-button.active {
+            background: #f5f1ec;
+            transform: translateY(-1px);
+        }
+
+        .stats-row,
+        .feature-grid,
+        .info-grid,
+        .product-grid,
+        .ad-grid,
+        .mini-grid,
+        .game-grid,
+        .staff-grid,
+        .footer-content {
+            display: grid;
+            gap: 1.15rem;
+        }
+
+        .stats-row {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 1.6rem;
+        }
+
+        .stat-card,
+        .feature-card,
+        .info-card,
+        .product-card,
+        .ad-card,
+        .panel,
+        .game-card,
+        .staff-card,
+        .contact-card,
+        .message-banner,
+        .list-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 10px 28px rgba(44, 44, 44, 0.05);
+        }
+
+        .stat-card,
+        .feature-card,
+        .info-card,
+        .staff-card,
+        .contact-card,
+        .list-card {
+            padding: 1.25rem;
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.7rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 1.7rem 0 0;
+        }
+
+        .feature-card {
+            border-left: 4px solid var(--primary);
+        }
+
+        .feature-card p,
+        .info-card p,
+        .product-card p,
+        .ad-card p,
+        .panel p,
+        .staff-card p,
+        .contact-card p,
+        .list-card p {
+            margin-top: 0.35rem;
+        }
+
+        .info-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 1.5rem;
+        }
+
+        .mini-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 1rem;
+        }
+
+        .chip-row {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.55rem 0.8rem;
+            border-radius: 999px;
+            background: #f6f2ed;
+            border: 1px solid var(--border);
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,0.02));
+            margin: 2rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.3rem;
+        }
+
+        .product-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .product-card {
+            overflow: hidden;
+        }
+
+        .product-visual {
+            height: 180px;
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            color: var(--white);
+            background: linear-gradient(135deg, rgba(230,126,80,0.95), rgba(199,84,80,0.92));
+        }
+
+        .product-card:nth-child(2) .product-visual { background: linear-gradient(135deg, rgba(91,143,199,0.94), rgba(76,126,180,0.94)); }
+        .product-card:nth-child(3) .product-visual { background: linear-gradient(135deg, rgba(143,188,143,0.94), rgba(100,156,110,0.95)); }
+        .product-card:nth-child(4) .product-visual { background: linear-gradient(135deg, rgba(230,126,80,0.94), rgba(91,143,199,0.88)); }
+
+        .product-body,
+        .ad-body,
+        .panel,
+        .game-card {
+            padding: 1.25rem;
+        }
+
+        .price-row,
+        .ad-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .price {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent-red);
+            font-size: 1.35rem;
+        }
+
+        .save-pill,
+        .status-pill,
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .save-pill,
+        .score-pill {
+            background: #fff5ee;
+            color: var(--primary-dark);
+        }
+
+        .status-pill {
+            background: #edf5fd;
+            color: #386ea8;
+        }
+
+        .list-card {
+            margin-top: 1.35rem;
+        }
+
+        .saved-items {
+            list-style: none;
+            margin-top: 0.85rem;
+            display: grid;
+            gap: 0.6rem;
+        }
+
+        .saved-items li {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.7rem;
+            padding: 0.7rem 0.8rem;
+            border-radius: 12px;
+            background: #faf7f3;
+            border: 1px solid #eee4dc;
+        }
+
+        .ad-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ad-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .ad-card {
+            overflow: hidden;
+        }
+
+        .ad-visual {
+            height: 180px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(180deg, #f9f4ef, #efe7df);
+            border-bottom: 1px solid var(--border);
+            font-size: 4rem;
+        }
+
+        .ad-card[data-hidden="true"] {
+            display: none;
+        }
+
+        .ad-card.visible-extra {
+            display: block;
+        }
+
+        .games-overview {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .game-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .game-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fcfaf8 100%);
+        }
+
+        .game-card header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .game-icon {
+            width: 2.65rem;
+            height: 2.65rem;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff5ee;
+            color: var(--primary-dark);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .question-block {
+            margin-top: 1rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .question {
+            padding: 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #fbfaf8;
+        }
+
+        .options {
+            display: grid;
+            gap: 0.65rem;
+            margin-top: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.75rem 0.85rem;
+            border-radius: 12px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .option-label:hover {
+            background: #faf6f1;
+        }
+
+        .feedback {
+            margin-top: 0.9rem;
+            padding: 0.9rem 1rem;
+            border-radius: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.good {
+            background: #eef8ee;
+            color: #2b6731;
+            border: 1px solid #d6ead8;
+        }
+
+        .feedback.warn {
+            background: #fff4eb;
+            color: #9a532f;
+            border: 1px solid #f1d9c6;
+        }
+
+        .trainer-stage {
+            padding: 1rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #fbfaf8;
+            margin-top: 1rem;
+        }
+
+        .trainer-choices {
+            display: grid;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+
+        .trainer-choice {
+            width: 100%;
+            text-align: left;
+            padding: 0.85rem 0.95rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            font-weight: 500;
+        }
+
+        .trainer-choice:hover {
+            background: #faf6f1;
+        }
+
+        .memory-status {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .memory-card {
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: linear-gradient(145deg, #fff7f1, #f6ece4);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            font-size: 1.8rem;
+            display: grid;
+            place-items: center;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .memory-card.flipped,
+        .memory-card.matched {
+            background: var(--white);
+        }
+
+        .memory-card.matched {
+            border-color: #cfe0cf;
+            box-shadow: 0 8px 18px rgba(143,188,143,0.18);
+        }
+
+        .staff-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 1.25rem;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .contact-card ul,
+        .mission-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .contact-card li,
+        .mission-list li {
+            display: flex;
+            gap: 0.65rem;
+            align-items: flex-start;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.45rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.9rem 0.95rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: #fffdfa;
+            color: var(--text-dark);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .message-banner {
+            display: none;
+            padding: 1rem 1.1rem;
+            background: #eef8ee;
+            border-color: #d6ead8;
+            color: #2b6731;
+            margin-bottom: 1rem;
+        }
+
+        .message-banner.show {
+            display: block;
+        }
+
+        .message-banner.error {
+            background: #fff4eb;
+            border-color: #f1d9c6;
+            color: #9a532f;
+        }
+
+        footer {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #86b587, #78a97a);
+            color: var(--white);
+        }
+
+        .footer-content {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 2.4rem 2rem;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr;
+            gap: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section button {
+            color: rgba(255,255,255,0.95);
+        }
+
+        .footer-section button {
+            display: block;
+            margin-top: 0.55rem;
+            text-align: left;
+        }
+
+        .footer-section button:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 0.95rem 2rem 1.3rem;
+            max-width: 1380px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-width: 1080px) {
+            .page-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .hero,
+            .contact-layout,
+            .game-grid,
+            .product-grid,
+            .ad-grid,
+            .staff-grid,
+            .feature-grid,
+            .stats-row,
+            .info-grid,
+            .footer-content {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 780px) {
+            .nav-content {
+                padding: 1rem 1rem;
+                flex-wrap: wrap;
+            }
+
+            .mobile-menu-toggle {
+                display: inline-flex;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+                padding-top: 0.5rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .dropdown-panel {
+                position: static;
+                margin-top: 0.45rem;
+                box-shadow: none;
+            }
+
+            .page-shell,
+            .main-content,
+            .footer-content,
+            .footer-note {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .page-shell {
+                margin-top: 1rem;
+            }
+
+            .main-content {
+                padding-top: 1.4rem;
+                padding-bottom: 1.4rem;
+                border-radius: 24px;
+            }
+
+            .hero,
+            .games-overview,
+            .feature-grid,
+            .product-grid,
+            .ad-grid,
+            .game-grid,
+            .staff-grid,
+            .stats-row,
+            .info-grid,
+            .mini-grid,
+            .form-row,
+            .contact-layout,
+            .footer-content,
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+            }
+
+            .memory-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .memory-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .cta-row,
+            .inline-actions,
+            .ad-filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .button,
+            .button-secondary,
+            .button-ghost,
+            .tag-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <nav aria-label="Primary navigation">
+        <div class="nav-content">
+            <button type="button" class="logo" onclick="showPage('home')" aria-label="Open PawSpot home page">
+                <span class="logo-mark">🐾</span>
+                <span>PawSpot</span>
+            </button>
+
+            <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="navLinks">
+                Menu
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><button type="button" class="nav-link active" data-nav-page="home" onclick="showPage('home')">Home</button></li>
+                <li class="dropdown" id="aboutDropdown">
+                    <button type="button" class="dropdown-trigger" aria-expanded="false" aria-controls="aboutDropdownPanel" onclick="toggleDropdown()">About ▾</button>
+                    <div class="dropdown-panel" id="aboutDropdownPanel">
+                        <button type="button" class="dropdown-item" onclick="showPage('about')">About PawSpot</button>
+                        <button type="button" class="dropdown-item" onclick="showPage('company')">Our company</button>
+                        <button type="button" class="dropdown-item" onclick="showPage('staff')">Staff</button>
+                        <button type="button" class="dropdown-item" onclick="showPage('mission')">Mission statement</button>
+                    </div>
+                </li>
+                <li><button type="button" class="nav-link" data-nav-page="contact" onclick="showPage('contact')">Contact</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-shell">
+        <aside class="sidebar" aria-label="Section navigation">
+            <button type="button" class="sidebar-item products" data-sidebar-page="products" onclick="showSidebar('products', this)">
+                <small>Browse the range</small>
+                <strong>Products</strong>
+            </button>
+            <button type="button" class="sidebar-item adverts" data-sidebar-page="adverts" onclick="showSidebar('adverts', this)">
+                <small>Find a good match</small>
+                <strong>Adverts</strong>
+            </button>
+            <button type="button" class="sidebar-item games" data-sidebar-page="games" onclick="showSidebar('games', this)">
+                <small>Try the interactive area</small>
+                <strong>Games</strong>
+            </button>
+        </aside>
+
+        <main class="main-content" id="main-content">
+            <section id="home" class="content-section active" aria-labelledby="home-title">
+                <span class="section-label">Assessment 3 final version</span>
+                <div class="hero">
+                    <div class="hero-copy">
+                        <h1 id="home-title">Everything dog lovers need in one welcoming place.</h1>
+                        <p class="lead">PawSpot brings together curated products, adoption opportunities, friendly guidance, and simple interactive games in a polished single-page experience.</p>
+                        <div class="cta-row">
+                            <button type="button" class="button" onclick="showSidebar('products', document.querySelector('[data-sidebar-page=\'products\']'))">Explore products</button>
+                            <button type="button" class="button-secondary" onclick="showSidebar('games', document.querySelector('[data-sidebar-page=\'games\']'))">Play the games</button>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="stat-value">4</div>
+                                <p>Product categories presented with interactive shortlist actions.</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">6</div>
+                                <p>Featured adverts with enquiry links and useful profile details.</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">3</div>
+                                <p>Playable activities in the games area, all working with JavaScript.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-graphic" aria-hidden="true">
+                            <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="62" y="52" width="396" height="316" rx="38" fill="white" stroke="#E9DDD3" stroke-width="2"/>
+                                <circle cx="175" cy="168" r="74" fill="#FFF2E8"/>
+                                <circle cx="344" cy="230" r="62" fill="#EDF5FD"/>
+                                <rect x="102" y="284" width="138" height="38" rx="19" fill="#8FBC8F" fill-opacity="0.28"/>
+                                <rect x="282" y="116" width="126" height="34" rx="17" fill="#E67E50" fill-opacity="0.18"/>
+                                <path d="M239 120C216 105 181 113 166 137C160 147 158 159 161 171L141 205C137 212 142 219 149 217L177 208C188 218 202 223 216 223C252 223 281 194 281 158C281 144 276 131 267 121L285 95C289 89 283 83 276 85L239 120Z" fill="#E67E50"/>
+                                <circle cx="209" cy="158" r="9" fill="white"/>
+                                <circle cx="235" cy="158" r="9" fill="white"/>
+                                <circle cx="209" cy="158" r="3" fill="#2C2C2C"/>
+                                <circle cx="235" cy="158" r="3" fill="#2C2C2C"/>
+                                <path d="M206 185C214 192 230 192 238 185" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                                <path d="M327 222C327 194 349 172 377 172H394C415 172 432 189 432 210V247C432 276 408 300 379 300C350 300 327 276 327 247V222Z" fill="#5B8FC7"/>
+                                <path d="M361 159L347 184" stroke="#5B8FC7" stroke-width="16" stroke-linecap="round"/>
+                                <path d="M401 159L415 184" stroke="#5B8FC7" stroke-width="16" stroke-linecap="round"/>
+                                <circle cx="365" cy="224" r="7" fill="white"/>
+                                <circle cx="395" cy="224" r="7" fill="white"/>
+                                <path d="M364 249C372 256 388 256 396 249" stroke="white" stroke-width="5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="chip-row" aria-label="Site highlights">
+                            <span class="chip">Responsive layout</span>
+                            <span class="chip">Playable mini-games</span>
+                            <span class="chip">Working contact form</span>
+                            <span class="chip">Adoption enquiries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Consistent visual system</h3>
+                        <p>The final version keeps the orange, red, blue, and green section cues from the original prototype while tightening spacing, hierarchy, and card styling.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Clear interactions</h3>
+                        <p>Every main call to action now does something meaningful, reducing placeholder behaviour and making the site feel complete.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Usability-focused polish</h3>
+                        <p>Focus states, better mobile behaviour, stronger form labels, and clearer feedback make the project easier to test and use.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="products" class="content-section" aria-labelledby="products-title">
+                <span class="section-label">Products</span>
+                <div class="section-header">
+                    <div>
+                        <h1 id="products-title">Curated essentials for everyday dog care.</h1>
+                        <p class="lead">This section stays lightweight, but it now includes working product actions so it feels like a finished front-end experience rather than a static mockup.</p>
+                    </div>
+                    <div class="save-pill" id="savedCount">0 items saved</div>
+                </div>
+
+                <div class="product-grid">
+                    <article class="product-card">
+                        <div class="product-visual" aria-hidden="true">🦴</div>
+                        <div class="product-body">
+                            <h3>Premium Dog Toys</h3>
+                            <p>Durable enrichment toys designed for chewing, chasing, and playtime at home.</p>
+                            <div class="chip-row">
+                                <span class="chip">Best for active dogs</span>
+                                <span class="chip">Safe materials</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price">$19.99</span>
+                                <span class="status-pill">In stock</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="saveProduct('Premium Dog Toys', '$19.99')">Save to shortlist</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('product-1-details', this)">View details</button>
+                            </div>
+                            <div class="feedback" id="product-1-details">
+                                Includes a tug rope, chew ring, and a soft fetch toy. Suitable for medium-energy indoor play and supervised enrichment.
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-visual" aria-hidden="true">🍖</div>
+                        <div class="product-body">
+                            <h3>Organic Treats</h3>
+                            <p>Natural training bites made for reward-based sessions and quick positive reinforcement.</p>
+                            <div class="chip-row">
+                                <span class="chip">Grain free</span>
+                                <span class="chip">Training friendly</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price">$14.99</span>
+                                <span class="status-pill">Popular pick</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="saveProduct('Organic Treats', '$14.99')">Save to shortlist</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('product-2-details', this)">View details</button>
+                            </div>
+                            <div class="feedback" id="product-2-details">
+                                Soft texture, simple ingredient list, and easy portion sizing make these ideal for short practice sessions or recall work.
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-visual" aria-hidden="true">🎾</div>
+                        <div class="product-body">
+                            <h3>Training Equipment</h3>
+                            <p>Starter tools for walking practice, focus work, and building confidence through routine.</p>
+                            <div class="chip-row">
+                                <span class="chip">Beginner friendly</span>
+                                <span class="chip">Daily use</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price">$29.99</span>
+                                <span class="status-pill">Ready to ship</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="saveProduct('Training Equipment', '$29.99')">Save to shortlist</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('product-3-details', this)">View details</button>
+                            </div>
+                            <div class="feedback" id="product-3-details">
+                                Includes a clicker, treat pouch, and lightweight long lead for foundation exercises like stay, place, and recall.
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-visual" aria-hidden="true">🛏️</div>
+                        <div class="product-body">
+                            <h3>Comfort Bed Set</h3>
+                            <p>A cosy rest area designed to support routine, calm recovery, and quieter evenings.</p>
+                            <div class="chip-row">
+                                <span class="chip">Soft washable cover</span>
+                                <span class="chip">Indoor comfort</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price">$39.99</span>
+                                <span class="status-pill">New arrival</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="saveProduct('Comfort Bed Set', '$39.99')">Save to shortlist</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('product-4-details', this)">View details</button>
+                            </div>
+                            <div class="feedback" id="product-4-details">
+                                Offers a raised cushioned edge, neutral finish, and non-slip base to suit living rooms, crates, or quiet corners.
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="list-card">
+                    <h3>Your shortlist</h3>
+                    <p>Saved items appear here so the user gets immediate feedback without needing a full cart or checkout flow.</p>
+                    <ul class="saved-items" id="savedItems">
+                        <li><span>No saved products yet.</span><span>—</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="adverts" class="content-section" aria-labelledby="adverts-title">
+                <span class="section-label">Adverts</span>
+                <div class="section-header">
+                    <div>
+                        <h1 id="adverts-title">Featured dogs and adoption opportunities.</h1>
+                        <p class="lead">The adverts area now supports filtering, expanded listings, and direct enquiry actions that link into the contact form.</p>
+                    </div>
+                    <button type="button" class="button-secondary" id="toggleListingsBtn" onclick="toggleListings()">View all listings</button>
+                </div>
+
+                <div class="ad-filter-row" aria-label="Advert filters">
+                    <button type="button" class="tag-button active" onclick="filterAdverts('all', this)">All</button>
+                    <button type="button" class="tag-button" onclick="filterAdverts('family', this)">Family friendly</button>
+                    <button type="button" class="tag-button" onclick="filterAdverts('active', this)">Active dogs</button>
+                    <button type="button" class="tag-button" onclick="filterAdverts('calm', this)">Calm companions</button>
+                </div>
+
+                <div class="ad-grid" id="adGrid">
+                    <article class="ad-card" data-category="family">
+                        <div class="ad-visual" aria-hidden="true">🐕</div>
+                        <div class="ad-body">
+                            <h3>Bella · Golden Retriever</h3>
+                            <p>Friendly 3 year old female with a calm, social temperament and great manners around children.</p>
+                            <div class="ad-meta">
+                                <span class="status-pill">Family friendly</span>
+                                <span class="chip">Vaccinated</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="enquireDog('Bella · Golden Retriever')">Enquire now</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('dog-bella', this)">View profile</button>
+                            </div>
+                            <div class="feedback" id="dog-bella">Bella enjoys gentle walks, settles quickly indoors, and would suit a home wanting a relaxed, affectionate companion.</div>
+                        </div>
+                    </article>
+
+                    <article class="ad-card" data-category="active">
+                        <div class="ad-visual" aria-hidden="true">🐕‍🦺</div>
+                        <div class="ad-body">
+                            <h3>Max · Border Collie</h3>
+                            <p>Energetic 2 year old male who thrives on regular stimulation, movement, and training-based play.</p>
+                            <div class="ad-meta">
+                                <span class="status-pill">Active home</span>
+                                <span class="chip">Smart learner</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="enquireDog('Max · Border Collie')">Enquire now</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('dog-max', this)">View profile</button>
+                            </div>
+                            <div class="feedback" id="dog-max">Max enjoys fetch, problem-solving games, and routine. A home with time for training and exercise would suit him well.</div>
+                        </div>
+                    </article>
+
+                    <article class="ad-card" data-category="calm family">
+                        <div class="ad-visual" aria-hidden="true">🐶</div>
+                        <div class="ad-body">
+                            <h3>Luna · Beagle Mix</h3>
+                            <p>Sweet 5 year old female who loves company, sniffy walks, and predictable routines.</p>
+                            <div class="ad-meta">
+                                <span class="status-pill">Calm companion</span>
+                                <span class="chip">Easy going</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="enquireDog('Luna · Beagle Mix')">Enquire now</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('dog-luna', this)">View profile</button>
+                            </div>
+                            <div class="feedback" id="dog-luna">Luna would suit someone wanting a steady, affectionate companion and short daily adventures rather than intense exercise.</div>
+                        </div>
+                    </article>
+
+                    <article class="ad-card" data-category="active" data-hidden="true">
+                        <div class="ad-visual" aria-hidden="true">🐾</div>
+                        <div class="ad-body">
+                            <h3>Rocky · Labrador Mix</h3>
+                            <p>Outgoing 1 year old male with strong play drive and lots of enthusiasm for training rewards.</p>
+                            <div class="ad-meta">
+                                <span class="status-pill">Young and active</span>
+                                <span class="chip">Food motivated</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="enquireDog('Rocky · Labrador Mix')">Enquire now</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('dog-rocky', this)">View profile</button>
+                            </div>
+                            <div class="feedback" id="dog-rocky">Rocky is best matched with an owner ready to continue recall practice, lead skills, and regular enrichment games.</div>
+                        </div>
+                    </article>
+
+                    <article class="ad-card" data-category="calm" data-hidden="true">
+                        <div class="ad-visual" aria-hidden="true">🦮</div>
+                        <div class="ad-body">
+                            <h3>Milo · Spaniel Cross</h3>
+                            <p>Gentle 4 year old male who bonds closely with people and enjoys a quieter home environment.</p>
+                            <div class="ad-meta">
+                                <span class="status-pill">Quiet home</span>
+                                <span class="chip">Affectionate</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="enquireDog('Milo · Spaniel Cross')">Enquire now</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('dog-milo', this)">View profile</button>
+                            </div>
+                            <div class="feedback" id="dog-milo">Milo prefers slower introductions and would do well with someone who values calm companionship and gradual routine-building.</div>
+                        </div>
+                    </article>
+
+                    <article class="ad-card" data-category="family" data-hidden="true">
+                        <div class="ad-visual" aria-hidden="true">🐩</div>
+                        <div class="ad-body">
+                            <h3>Daisy · Poodle Mix</h3>
+                            <p>Bright 2 year old female who enjoys games, family attention, and positive reinforcement sessions.</p>
+                            <div class="ad-meta">
+                                <span class="status-pill">Family friendly</span>
+                                <span class="chip">Responsive learner</span>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="button" class="button" onclick="enquireDog('Daisy · Poodle Mix')">Enquire now</button>
+                                <button type="button" class="button-ghost" onclick="toggleDetails('dog-daisy', this)">View profile</button>
+                            </div>
+                            <div class="feedback" id="dog-daisy">Daisy suits an engaging home that wants a sociable dog and enjoys simple training, toys, and structured play.</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="games" class="content-section" aria-labelledby="games-title">
+                <span class="section-label">Games</span>
+                <div class="games-overview">
+                    <div>
+                        <h1 id="games-title">Interactive activities that now fully work.</h1>
+                        <p class="lead">The games section was the main gap in the earlier submission, so this final version includes a playable quiz, a simple training simulator, and a working memory match game.</p>
+                    </div>
+                    <div class="score-pill" id="gamesStatus">All 3 games are playable</div>
+                </div>
+
+                <div class="game-grid">
+                    <article class="game-card">
+                        <header>
+                            <div>
+                                <h2>Dog Breed Quiz</h2>
+                                <p>Answer three quick questions and receive a score with tailored feedback.</p>
+                            </div>
+                            <div class="game-icon" aria-hidden="true">🧠</div>
+                        </header>
+
+                        <form id="quizForm" class="question-block">
+                            <fieldset class="question">
+                                <legend><strong>1.</strong> Which breed is especially known for herding work?</legend>
+                                <div class="options">
+                                    <label class="option-label"><input type="radio" name="q1" value="0"> Golden Retriever</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="1"> Border Collie</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="0"> Pug</label>
+                                </div>
+                            </fieldset>
+                            <fieldset class="question">
+                                <legend><strong>2.</strong> Which item is most suitable as a quick training reward?</legend>
+                                <div class="options">
+                                    <label class="option-label"><input type="radio" name="q2" value="1"> Small treats</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="0"> A large blanket</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="0"> A leash clip only</label>
+                                </div>
+                            </fieldset>
+                            <fieldset class="question">
+                                <legend><strong>3.</strong> What usually helps a dog learn new behaviour most effectively?</legend>
+                                <div class="options">
+                                    <label class="option-label"><input type="radio" name="q3" value="0"> Inconsistent commands</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="1"> Short, positive repetition</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="0"> Skipping rewards entirely</label>
+                                </div>
+                            </fieldset>
+                            <div class="inline-actions">
+                                <button type="submit" class="button">Check score</button>
+                                <button type="button" class="button-ghost" onclick="resetQuiz()">Reset quiz</button>
+                            </div>
+                        </form>
+                        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+                    </article>
+
+                    <article class="game-card">
+                        <header>
+                            <div>
+                                <h2>Training Simulator</h2>
+                                <p>Choose the best response in each situation and build a simple score.</p>
+                            </div>
+                            <div class="game-icon" aria-hidden="true">🎯</div>
+                        </header>
+
+                        <div class="trainer-stage" id="trainerStage"></div>
+                        <div class="trainer-choices" id="trainerChoices"></div>
+                        <div class="feedback" id="trainerFeedback" role="status" aria-live="polite"></div>
+                        <div class="inline-actions">
+                            <button type="button" class="button-ghost" onclick="resetTrainer()">Restart simulator</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card">
+                        <header>
+                            <div>
+                                <h2>Memory Match</h2>
+                                <p>Match all the pairs as efficiently as you can.</p>
+                            </div>
+                            <div class="game-icon" aria-hidden="true">🃏</div>
+                        </header>
+
+                        <div class="memory-status">
+                            <span class="score-pill" id="memoryMoves">Moves: 0</span>
+                            <span class="score-pill" id="memoryPairs">Pairs: 0/6</span>
+                        </div>
+                        <div class="memory-grid" id="memoryGrid" aria-label="Memory game board"></div>
+                        <div class="feedback" id="memoryFeedback" role="status" aria-live="polite"></div>
+                        <div class="inline-actions">
+                            <button type="button" class="button-ghost" onclick="setupMemoryGame()">Shuffle cards</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="about" class="content-section" aria-labelledby="about-title">
+                <span class="section-label">About</span>
+                <h1 id="about-title">A friendly concept with a clearer, more polished presentation.</h1>
+                <p class="lead">PawSpot is positioned as a central hub for dog owners and dog lovers. It combines simple product browsing, community-minded adoption content, practical guidance, and engaging interactions in one approachable design.</p>
+                <div class="info-grid">
+                    <article class="info-card">
+                        <h3>Our story</h3>
+                        <p>PawSpot began as a small local idea focused on making dog care feel more accessible and less intimidating for everyday owners.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>What we do</h3>
+                        <p>We spotlight useful products, promote adoption opportunities, and share beginner-friendly experiences that help people engage with dog care more confidently.</p>
+                    </article>
+                </div>
+                <div class="section-divider"></div>
+                <div class="mini-grid">
+                    <article class="panel">
+                        <h3>Design direction</h3>
+                        <p>The final version keeps the warm, friendly feel of the original prototype and improves consistency through reusable card layouts, clearer spacing, and more reliable interactions.</p>
+                    </article>
+                    <article class="panel">
+                        <h3>User focus</h3>
+                        <p>Everything is designed to stay lightweight and understandable, so the interface remains easy to test on desktop and mobile without unnecessary complexity.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="company" class="content-section" aria-labelledby="company-title">
+                <span class="section-label">Our company</span>
+                <h1 id="company-title">Built around quality, guidance, and community value.</h1>
+                <p class="lead">The company section now mirrors the same visual rhythm used throughout the rest of the site, which helps the project feel more complete and intentional.</p>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Quality first</h3>
+                        <p>Products and recommendations are framed around safe use, simplicity, and everyday relevance.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Community focus</h3>
+                        <p>The adverts section supports the idea of matching people with dogs that fit their lifestyle.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Practical guidance</h3>
+                        <p>The games and training content provide a small but meaningful interactive learning layer.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="staff" class="content-section" aria-labelledby="staff-title">
+                <span class="section-label">Staff</span>
+                <h1 id="staff-title">Meet the people behind the concept.</h1>
+                <p class="lead">The staff area stays simple, but it is now styled consistently with the other sections so it feels integrated rather than secondary.</p>
+                <div class="staff-grid">
+                    <article class="staff-card">
+                        <h3>Sarah Johnson</h3>
+                        <p><strong>Founder &amp; CEO</strong></p>
+                        <p>Former veterinary technician focused on accessible care and trustworthy everyday guidance.</p>
+                    </article>
+                    <article class="staff-card">
+                        <h3>Mike Chen</h3>
+                        <p><strong>Head of Operations</strong></p>
+                        <p>Certified trainer with an interest in practical behaviour support and easy-to-follow routines.</p>
+                    </article>
+                    <article class="staff-card">
+                        <h3>Emma Williams</h3>
+                        <p><strong>Community Manager</strong></p>
+                        <p>Rescue coordinator who helps connect the platform with local welfare and adoption efforts.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="mission" class="content-section" aria-labelledby="mission-title">
+                <span class="section-label">Mission</span>
+                <h1 id="mission-title">Creating a better experience for dogs and their humans.</h1>
+                <p class="lead">The mission statement remains concise, but the presentation now includes a clearer summary of the project goals and outcomes.</p>
+                <div class="info-grid">
+                    <article class="info-card">
+                        <h3>Our commitment</h3>
+                        <p>We aim to provide approachable information, friendly browsing experiences, and stronger support for responsible dog ownership.</p>
+                    </article>
+                    <article class="info-card">
+                        <h3>Project goals</h3>
+                        <ul class="mission-list">
+                            <li><span>•</span><span>Make navigation easy and predictable.</span></li>
+                            <li><span>•</span><span>Support adoption interest through direct enquiries.</span></li>
+                            <li><span>•</span><span>Use games to add playful educational interaction.</span></li>
+                            <li><span>•</span><span>Maintain a polished, responsive front-end presentation.</span></li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section id="contact" class="content-section" aria-labelledby="contact-title">
+                <span class="section-label">Contact</span>
+                <h1 id="contact-title">Send a message or continue an adoption enquiry.</h1>
+                <p class="lead">The contact area now includes a working form with validation and success feedback, so the section is functional instead of acting like a placeholder.</p>
+
+                <div class="contact-layout">
+                    <aside class="contact-card">
+                        <h3>Contact details</h3>
+                        <ul>
+                            <li><span>📧</span><span>hello@pawspot.com</span></li>
+                            <li><span>📞</span><span>(555) 123-4567</span></li>
+                            <li><span>📍</span><span>123 Dog Street, Pet City, PC 12345</span></li>
+                            <li><span>🕒</span><span>Mon–Fri 9am–6pm · Sat 10am–4pm</span></li>
+                        </ul>
+                        <div class="section-divider"></div>
+                        <h3>Useful prompts</h3>
+                        <p>Use the enquiry buttons in the adverts section to prefill the form with the dog you are interested in.</p>
+                    </aside>
+
+                    <div class="panel">
+                        <div class="message-banner" id="contactSuccess" role="status" aria-live="polite"></div>
+                        <form id="contactForm" novalidate>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="name">Name</label>
+                                    <input id="name" name="name" type="text" required placeholder="Your name">
+                                </div>
+                                <div class="field">
+                                    <label for="email">Email</label>
+                                    <input id="email" name="email" type="email" required placeholder="you@example.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="topic">Topic</label>
+                                    <select id="topic" name="topic">
+                                        <option value="General enquiry">General enquiry</option>
+                                        <option value="Adoption enquiry">Adoption enquiry</option>
+                                        <option value="Product question">Product question</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="phone">Phone</label>
+                                    <input id="phone" name="phone" type="tel" placeholder="Optional">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" required placeholder="Tell us how we can help."></textarea>
+                            </div>
+                            <div class="inline-actions">
+                                <button type="submit" class="button-secondary">Send message</button>
+                                <button type="reset" class="button-ghost" onclick="clearContactStatus()">Clear form</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About PawSpot</h3>
+                <p>A polished final front-end project focused on dog care, adoption, simple interaction, and consistent presentation.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick links</h3>
+                <button type="button" onclick="showPage('home')">Home</button>
+                <button type="button" onclick="showSidebar('products', document.querySelector('[data-sidebar-page=\'products\']'))">Products</button>
+                <button type="button" onclick="showSidebar('adverts', document.querySelector('[data-sidebar-page=\'adverts\']'))">Adverts</button>
+                <button type="button" onclick="showSidebar('games', document.querySelector('[data-sidebar-page=\'games\']'))">Games</button>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <button type="button" onclick="showPage('company')">Our company</button>
+                <button type="button" onclick="showPage('staff')">Staff</button>
+                <button type="button" onclick="showPage('mission')">Mission</button>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <button type="button" onclick="showPage('contact')">Open contact form</button>
+                <p>Use the adoption cards to prefill a direct enquiry.</p>
+            </div>
+        </div>
+        <div class="footer-note">PawSpot final assessment build · static deployment ready for GitHub Pages</div>
+    </footer>
+
+    <script>
+        const savedProducts = [];
+        const trainerScenarios = [
+            {
+                prompt: 'Your dog gets distracted during a short sit practice. What is the best next step?',
+                choices: ['Increase the difficulty immediately', 'Shorten the task and reward a quick success', 'End with no feedback'],
+                answer: 1,
+                success: 'Correct. Short, positive repetition is usually the most effective way to keep training productive.',
+                retry: 'Try again. A simpler success and a reward usually helps keep the dog engaged.'
+            },
+            {
+                prompt: 'On a lead walk, your dog starts pulling toward a smell. What is the best response?',
+                choices: ['Pause, regain attention, and continue when calm', 'Run forward faster', 'Yank the lead repeatedly'],
+                answer: 0,
+                success: 'Good choice. Resetting attention and continuing calmly encourages better lead manners.',
+                retry: 'Not quite. The most useful option is to pause, reconnect, and continue once the dog settles.'
+            },
+            {
+                prompt: 'You are teaching recall in a garden. Which approach is strongest?',
+                choices: ['Use the cue once, reward heavily when the dog returns', 'Repeat the cue over and over with no reward', 'Call only when the dog is already leaving'],
+                answer: 0,
+                success: 'Exactly. A clear cue followed by a strong reward helps build reliable recall.',
+                retry: 'Try once more. Recall is strongest when the cue is clear and the reward is worth returning for.'
+            }
+        ];
+
+        let trainerIndex = 0;
+        let trainerScore = 0;
+        let currentAdvertFilter = 'all';
+
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let memoryMoves = 0;
+        let memoryLocked = false;
+
+        function closeMenus() {
+            document.getElementById('navLinks').classList.remove('open');
+            document.getElementById('mobileMenuToggle').setAttribute('aria-expanded', 'false');
+            document.getElementById('aboutDropdown').classList.remove('open');
+            const trigger = document.querySelector('.dropdown-trigger');
+            if (trigger) {
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function updateNav(pageId) {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const directLink = document.querySelector(`.nav-link[data-nav-page="${pageId}"]`);
+            if (directLink) {
+                directLink.classList.add('active');
+            } else if (['about', 'company', 'staff', 'mission'].includes(pageId)) {
+                const aboutTrigger = document.querySelector('.dropdown-trigger');
+                if (aboutTrigger) {
+                    aboutTrigger.classList.add('active');
+                }
+            } else {
+                const aboutTrigger = document.querySelector('.dropdown-trigger');
+                if (aboutTrigger) {
+                    aboutTrigger.classList.remove('active');
+                }
+            }
+        }
+
+        function updateSidebar(pageId) {
+            document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+            const match = document.querySelector(`.sidebar-item[data-sidebar-page="${pageId}"]`);
+            if (match) {
+                match.classList.add('active');
+            }
+        }
+
+        function clearSidebar() {
+            document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.content-section').forEach(section => section.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (!target) {
+                return;
+            }
+            target.classList.add('active');
+            updateNav(pageId);
+            if (['products', 'adverts', 'games'].includes(pageId)) {
+                updateSidebar(pageId);
+            } else {
+                clearSidebar();
+            }
+            closeMenus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showSidebar(pageId, el) {
+            updateSidebar(pageId);
+            showPage(pageId);
+            if (el) {
+                el.blur();
+            }
+        }
+
+        function toggleDropdown() {
+            const dropdown = document.getElementById('aboutDropdown');
+            const trigger = dropdown.querySelector('.dropdown-trigger');
+            const isOpen = dropdown.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function toggleDetails(id, button) {
+            const panel = document.getElementById(id);
+            if (!panel) {
+                return;
+            }
+            const open = panel.classList.toggle('show');
+            panel.classList.toggle('warn', open);
+            button.textContent = open ? 'Hide details' : 'View details';
+        }
+
+        function saveProduct(name, price) {
+            const exists = savedProducts.some(item => item.name === name);
+            const list = document.getElementById('savedItems');
+            if (!exists) {
+                savedProducts.push({ name, price });
+            }
+            document.getElementById('savedCount').textContent = `${savedProducts.length} item${savedProducts.length === 1 ? '' : 's'} saved`;
+            list.innerHTML = savedProducts.length
+                ? savedProducts.map(item => `<li><span>${item.name}</span><span>${item.price}</span></li>`).join('')
+                : '<li><span>No saved products yet.</span><span>—</span></li>';
+        }
+
+        function toggleListings() {
+            const hiddenCards = document.querySelectorAll('.ad-card[data-hidden="true"]');
+            const btn = document.getElementById('toggleListingsBtn');
+            const shouldShow = btn.dataset.expanded !== 'true';
+            hiddenCards.forEach(card => {
+                card.classList.toggle('visible-extra', shouldShow);
+            });
+            btn.dataset.expanded = shouldShow ? 'true' : 'false';
+            btn.textContent = shouldShow ? 'Show fewer listings' : 'View all listings';
+            filterAdverts(currentAdvertFilter, document.querySelector('.tag-button.active'), false);
+        }
+
+        function filterAdverts(category, button, updateActive = true) {
+            currentAdvertFilter = category;
+            if (updateActive && button) {
+                document.querySelectorAll('.tag-button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            }
+            document.querySelectorAll('.ad-card').forEach(card => {
+                const tags = card.dataset.category || '';
+                const matches = category === 'all' || tags.includes(category);
+                const hiddenExtra = card.dataset.hidden === 'true' && !card.classList.contains('visible-extra');
+                card.style.display = matches && !hiddenExtra ? 'block' : 'none';
+            });
+        }
+
+        function enquireDog(name) {
+            showPage('contact');
+            const topic = document.getElementById('topic');
+            const message = document.getElementById('message');
+            topic.value = 'Adoption enquiry';
+            message.value = `Hello PawSpot, I am interested in ${name}. Could you please share the next steps for adoption?`;
+            message.focus();
+        }
+
+        function clearContactStatus() {
+            document.getElementById('contactSuccess').classList.remove('show');
+            document.getElementById('contactSuccess').textContent = '';
+        }
+
+        function validateEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const topic = document.getElementById('topic').value;
+            const message = document.getElementById('message').value.trim();
+            const banner = document.getElementById('contactSuccess');
+
+            if (!name || !email || !message) {
+                banner.textContent = 'Please complete the required fields before sending your message.';
+                banner.className = 'message-banner show error';
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                banner.textContent = 'Please enter a valid email address.';
+                banner.className = 'message-banner show error';
+                return;
+            }
+
+            banner.textContent = `Thanks, ${name}. Your ${topic.toLowerCase()} has been prepared successfully.`;
+            banner.className = 'message-banner show';
+            this.reset();
+        });
+
+        document.getElementById('quizForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const values = ['q1', 'q2', 'q3'].map(key => formData.get(key));
+            const feedback = document.getElementById('quizFeedback');
+
+            if (values.includes(null)) {
+                feedback.textContent = 'Please answer all three questions before checking your score.';
+                feedback.className = 'feedback show warn';
+                return;
+            }
+
+            const total = values.reduce((sum, value) => sum + Number(value), 0);
+            let message = `You scored ${total} out of 3. `;
+
+            if (total === 3) {
+                message += 'Excellent work. You clearly understand the basics highlighted in PawSpot.';
+                feedback.className = 'feedback show good';
+            } else if (total === 2) {
+                message += 'Strong result. You are close to a perfect score.';
+                feedback.className = 'feedback show good';
+            } else {
+                message += 'Nice try. Review the product and training sections, then give it another go.';
+                feedback.className = 'feedback show warn';
+            }
+
+            feedback.textContent = message;
+        });
+
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            const feedback = document.getElementById('quizFeedback');
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+        }
+
+        function renderTrainer() {
+            const stage = document.getElementById('trainerStage');
+            const choices = document.getElementById('trainerChoices');
+            const feedback = document.getElementById('trainerFeedback');
+            feedback.className = 'feedback';
+            feedback.textContent = '';
+
+            if (trainerIndex >= trainerScenarios.length) {
+                stage.innerHTML = `<h3>Training complete</h3><p>You finished the simulator with a score of ${trainerScore} out of ${trainerScenarios.length}.</p>`;
+                choices.innerHTML = `<button type="button" class="button" onclick="resetTrainer()">Play again</button>`;
+                return;
+            }
+
+            const scenario = trainerScenarios[trainerIndex];
+            stage.innerHTML = `<h3>Scenario ${trainerIndex + 1}</h3><p>${scenario.prompt}</p>`;
+            choices.innerHTML = scenario.choices.map((choice, index) => `
+                <button type="button" class="trainer-choice" onclick="chooseTrainerOption(${index})">${choice}</button>
+            `).join('');
+        }
+
+        function chooseTrainerOption(index) {
+            const scenario = trainerScenarios[trainerIndex];
+            const feedback = document.getElementById('trainerFeedback');
+            const correct = index === scenario.answer;
+            if (correct) {
+                trainerScore += 1;
+                feedback.textContent = scenario.success;
+                feedback.className = 'feedback show good';
+            } else {
+                feedback.textContent = scenario.retry;
+                feedback.className = 'feedback show warn';
+            }
+            trainerIndex += 1;
+            setTimeout(renderTrainer, 950);
+        }
+
+        function resetTrainer() {
+            trainerIndex = 0;
+            trainerScore = 0;
+            renderTrainer();
+        }
+
+        function shuffle(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i -= 1) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function setupMemoryGame() {
+            const base = ['🐾', '🦴', '🎾', '🦮', '🐕', '🛏️'];
+            memoryCards = shuffle([...base, ...base]).map((icon, index) => ({
+                id: index,
+                icon,
+                matched: false,
+                flipped: false
+            }));
+            flippedCards = [];
+            matchedPairs = 0;
+            memoryMoves = 0;
+            memoryLocked = false;
+            document.getElementById('memoryFeedback').className = 'feedback';
+            document.getElementById('memoryFeedback').textContent = '';
+            renderMemoryBoard();
+        }
+
+        function renderMemoryBoard() {
+            document.getElementById('memoryMoves').textContent = `Moves: ${memoryMoves}`;
+            document.getElementById('memoryPairs').textContent = `Pairs: ${matchedPairs}/6`;
+            const board = document.getElementById('memoryGrid');
+            board.innerHTML = memoryCards.map(card => `
+                <button type="button" class="memory-card ${card.flipped ? 'flipped' : ''} ${card.matched ? 'matched' : ''}" onclick="flipMemoryCard(${card.id})" ${card.matched ? 'disabled' : ''} aria-label="Memory card">
+                    ${card.flipped || card.matched ? card.icon : '❓'}
+                </button>
+            `).join('');
+        }
+
+        function flipMemoryCard(id) {
+            if (memoryLocked) {
+                return;
+            }
+            const card = memoryCards.find(item => item.id === id);
+            if (!card || card.flipped || card.matched) {
+                return;
+            }
+
+            card.flipped = true;
+            flippedCards.push(card);
+            renderMemoryBoard();
+
+            if (flippedCards.length === 2) {
+                memoryLocked = true;
+                memoryMoves += 1;
+                const [first, second] = flippedCards;
+                const feedback = document.getElementById('memoryFeedback');
+                if (first.icon === second.icon) {
+                    first.matched = true;
+                    second.matched = true;
+                    matchedPairs += 1;
+                    feedback.textContent = 'Nice match.';
+                    feedback.className = 'feedback show good';
+                    flippedCards = [];
+                    memoryLocked = false;
+                    renderMemoryBoard();
+                    if (matchedPairs === 6) {
+                        feedback.textContent = `You matched all pairs in ${memoryMoves} moves.`;
+                        feedback.className = 'feedback show good';
+                    }
+                } else {
+                    feedback.textContent = 'Not a match. Try again.';
+                    feedback.className = 'feedback show warn';
+                    setTimeout(() => {
+                        first.flipped = false;
+                        second.flipped = false;
+                        flippedCards = [];
+                        memoryLocked = false;
+                        renderMemoryBoard();
+                    }, 850);
+                }
+            }
+        }
+
+        document.getElementById('mobileMenuToggle').addEventListener('click', function () {
+            const nav = document.getElementById('navLinks');
+            const open = nav.classList.toggle('open');
+            this.setAttribute('aria-expanded', String(open));
+        });
+
+        document.addEventListener('click', function (event) {
+            const dropdown = document.getElementById('aboutDropdown');
+            if (dropdown && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('open');
+                const trigger = dropdown.querySelector('.dropdown-trigger');
+                if (trigger) {
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        filterAdverts('all', document.querySelector('.tag-button.active'));
+        resetTrainer();
+        setupMemoryGame();
+    </script>
+</body>
+</html>
